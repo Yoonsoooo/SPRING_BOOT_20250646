@@ -23,7 +23,11 @@
         <link href="/css/magnific-popup.css" th:href="@{/css/magnific-popup.css}" rel="stylesheet">
 
         <link href="/css/templatemo-first-portfolio-style.css" th:href="@{/css/templatemo-first-portfolio-style.css}" rel="stylesheet">
-        
+
+        <!-- [포트폴리오 꾸미기] 개인 스타일 (템플릿 위에 덮어쓰기) -->
+        <link href="/css/portfolio-custom.css" th:href="@{/css/portfolio-custom.css}" rel="stylesheet">
+        <link rel="icon" href="/images/memoji.png" th:href="@{/images/memoji.png}">
+
 <!--
 
 TemplateMo 578 First Portfolio
@@ -168,32 +172,61 @@ https://templatemo.com/tm-578-first-portfolio
 
         <main>
 
-            <section class="hero d-flex justify-content-center align-items-center" id="section_1">
+            <!-- [포트폴리오 꾸미기] 첫 화면 : 미모지 + 그라디언트 히어로 -->
+            <section class="pf-hero" id="section_1">
+                <span class="pf-blob pf-blob-1"></span>
+                <span class="pf-blob pf-blob-2"></span>
+
                 <div class="container">
-                    <div class="row">
+                    <div class="row align-items-center">
 
                         <div class="col-lg-7 col-12">
-                            <div class="hero-text">
-                                <div class="hero-title-wrap d-flex align-items-center mb-4">
-                                    <img src="/images/profile.png" th:src="@{/images/profile.png}" class="avatar-image avatar-image-large img-fluid" alt="포트폴리오 프로필 이미지">
+                            <div class="pf-eyebrow pf-in pf-in-1">
+                                <span class="pf-dot"></span>
+                                <span><span class="pf-wave">👋</span> 안녕하세요, 20250646입니다</span>
+                            </div>
 
-                                    <h1 class="hero-title ms-3 mb-0">안녕하세요!</h1>
-                                </div>
+                            <h1 class="pf-title pf-in pf-in-2">
+                                배운 것을 <span class="pf-highlight">끝까지 만드는</span><br>
+                                백엔드 개발자
+                            </h1>
 
-                                <h2 class="mb-4">웹과 AI를 배우는 개발자입니다.</h2>
-                                <p class="mb-4"><a class="custom-btn btn custom-link" href="#section_2">포트폴리오 시작하기</a></p>
+                            <p class="pf-typing-line pf-in pf-in-3">
+                                요즘 저는 <span class="pf-typing" id="pfTyping">Spring Boot</span> 로 서비스를 만들고 있어요.
+                            </p>
+
+                            <div class="pf-actions pf-in pf-in-4">
+                                <a class="pf-btn pf-btn-primary" href="#section_4"><i class="bi-grid-1x2"></i>프로젝트 보기</a>
+                                <a class="pf-btn pf-btn-ghost" th:href="@{/board}" href="/board"><i class="bi-chat-square-text"></i>게시판 둘러보기</a>
+                            </div>
+
+                            <div class="pf-stats pf-in pf-in-4">
+                                <div class="pf-stat"><strong>11<small>주</small></strong><span>꾸준한 학습</span></div>
+                                <div class="pf-stat"><strong>6+</strong><span>구현한 기능</span></div>
+                                <div class="pf-stat"><strong>4</strong><span>관심 분야</span></div>
                             </div>
                         </div>
 
-                        <div class="col-lg-5 col-12 position-relative">
-                            <div class="hero-image-wrap"></div>
-                            <img src="/images/portrait-happy-excited-man-holding-laptop-computer.png" th:src="@{/images/portrait-happy-excited-man-holding-laptop-computer.png}" class="hero-image img-fluid" alt="노트북을 든 개발자 일러스트">
+                        <div class="col-lg-5 col-12">
+                            <div class="pf-visual pf-in pf-in-5">
+                                <div class="pf-ring"></div>
+                                <div class="pf-avatar">
+                                    <img src="/images/memoji.png" th:src="@{/images/memoji.png}" alt="손을 흔드는 미모지 프로필">
+                                </div>
+                                <div class="pf-bubble">반가워요! 🙌</div>
+                                <span class="pf-chip pf-chip-1"><i class="bi-cup-fill"></i>Java</span>
+                                <span class="pf-chip pf-chip-2"><i class="bi-flower1"></i>Spring Boot</span>
+                                <span class="pf-chip pf-chip-3"><i class="bi-shield-lock-fill"></i>Security</span>
+                                <span class="pf-chip pf-chip-4"><i class="bi-server"></i>MySQL</span>
+                            </div>
                         </div>
 
                     </div>
                 </div>
 
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="#535da1" fill-opacity="1" d="M0,160L24,160C48,160,96,160,144,138.7C192,117,240,75,288,64C336,53,384,75,432,106.7C480,139,528,181,576,208C624,235,672,245,720,240C768,235,816,213,864,186.7C912,160,960,128,1008,133.3C1056,139,1104,181,1152,202.7C1200,224,1248,224,1296,197.3C1344,171,1392,117,1416,90.7L1440,64L1440,0L1416,0C1392,0,1344,0,1296,0C1248,0,1200,0,1152,0C1104,0,1056,0,1008,0C960,0,912,0,864,0C816,0,768,0,720,0C672,0,624,0,576,0C528,0,480,0,432,0C384,0,336,0,288,0C240,0,192,0,144,0C96,0,48,0,24,0L0,0Z"></path></svg>
+                <a class="pf-scroll" href="#section_2" aria-label="아래로 스크롤"></a>
+
+                <svg class="pf-hero-wave" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 90" preserveAspectRatio="none"><path fill="#ffffff" d="M0,40 C240,90 480,90 720,55 C960,20 1200,10 1440,45 L1440,90 L0,90 Z"></path></svg>
             </section>
 
 
@@ -211,7 +244,7 @@ https://templatemo.com/tm-578-first-portfolio
                                 <div class="section-title-wrap d-flex justify-content-end align-items-center mb-4">
                                     <h2 class="text-white me-4 mb-0">나의 이야기</h2>
 
-                                    <img src="/images/profile.png" th:src="@{/images/profile.png}" class="avatar-image img-fluid" alt="프로필 이미지">
+                                    <img src="/images/memoji.png" th:src="@{/images/memoji.png}" class="avatar-image pf-memoji img-fluid" alt="미모지 프로필 이미지">
                                 </div>
 
                                 <h3 class="pt-2 mb-3">배운 것을 직접 구현합니다</h3>
@@ -264,7 +297,7 @@ https://templatemo.com/tm-578-first-portfolio
                             <div class="about-thumb">
                                 <div class="row">
                                     <div class="col-lg-6 col-6 featured-border-bottom py-2">
-                                        <strong class="featured-numbers">2</strong>
+                                        <strong class="featured-numbers">11</strong>
 
                                         <p class="featured-text">학습 주차</p>
                                     </div>
@@ -295,35 +328,21 @@ https://templatemo.com/tm-578-first-portfolio
             </section>
 
 
-            <section class="clients section-padding">
-                <div class="container">
-                    <div class="row align-items-center">
-
-                        <div class="col-lg-12 col-12">
-                            <h3 class="text-center mb-5">TemplateMo 기본 디자인 자원</h3>
-                        </div>
-
-                        <div class="col-lg-2 col-4 ms-auto clients-item-height">
-                            <img src="/images/clients/cachet.svg" th:src="@{/images/clients/cachet.svg}" class="clients-image img-fluid" alt="TemplateMo 기본 로고" loading="lazy">
-                        </div>
-
-                        <div class="col-lg-2 col-4 clients-item-height">
-                            <img src="/images/clients/guitar-center.svg" th:src="@{/images/clients/guitar-center.svg}" class="clients-image img-fluid" alt="TemplateMo 기본 로고" loading="lazy">
-                        </div>
-
-                        <div class="col-lg-2 col-4 clients-item-height">
-                            <img src="/images/clients/tokico.svg" th:src="@{/images/clients/tokico.svg}" class="clients-image img-fluid" alt="TemplateMo 기본 로고" loading="lazy">
-                        </div>
-
-                        <div class="col-lg-2 col-4 clients-item-height">
-                            <img src="/images/clients/shopify.svg" th:src="@{/images/clients/shopify.svg}" class="clients-image img-fluid" alt="TemplateMo 기본 로고" loading="lazy">
-                        </div>
-
-                        <div class="col-lg-2 col-4 me-auto clients-item-height">
-                            <img src="/images/clients/profil-rejser.svg" th:src="@{/images/clients/profil-rejser.svg}" class="clients-image img-fluid" alt="TemplateMo 기본 로고" loading="lazy">
-                        </div>
-
-                    </div>
+            <!-- [포트폴리오 꾸미기] 템플릿 로고 자리를 내 기술 스택 마퀴로 교체 -->
+            <section class="pf-stack" aria-label="기술 스택">
+                <p class="pf-stack-title">TECH STACK</p>
+                <div class="pf-marquee">
+                    <th:block th:each="round : ${#numbers.sequence(1, 2)}">
+                        <span class="pf-tech"><i class="bi-cup-fill"></i>Java</span>
+                        <span class="pf-tech"><i class="bi-flower1"></i>Spring Boot</span>
+                        <span class="pf-tech"><i class="bi-shield-lock"></i>Spring Security</span>
+                        <span class="pf-tech"><i class="bi-diagram-3"></i>Spring Data JPA</span>
+                        <span class="pf-tech"><i class="bi-server"></i>MySQL</span>
+                        <span class="pf-tech"><i class="bi-braces"></i>Thymeleaf</span>
+                        <span class="pf-tech"><i class="bi-bootstrap"></i>Bootstrap 5</span>
+                        <span class="pf-tech"><i class="bi-code-slash"></i>JavaScript</span>
+                        <span class="pf-tech"><i class="bi-git"></i>Git</span>
+                    </th:block>
                 </div>
             </section>
 
@@ -444,49 +463,70 @@ https://templatemo.com/tm-578-first-portfolio
 
                         <div class="clearfix"></div>
 
-                        <div class="col-lg-4 col-md-6 col-12">
-                            <div class="projects-thumb">
-                                <div class="projects-info">
-                                    <small class="projects-tag">Spring MVC</small>
-
-                                    <h3 class="projects-title">URL 매핑 실습</h3>
-
-                                    <a class="btn btn-sm btn-outline-primary mt-2" href="/hello" th:href="@{/hello}">실행하기</a>
-                                </div>
-
-                                <a href="/images/projects/nikhil-KO4io-eCAXA-unsplash.jpg" th:href="@{/images/projects/nikhil-KO4io-eCAXA-unsplash.jpg}" class="popup-image">
-                                    <img src="/images/projects/nikhil-KO4io-eCAXA-unsplash.jpg" th:src="@{/images/projects/nikhil-KO4io-eCAXA-unsplash.jpg}" class="projects-image img-fluid" alt="포트폴리오 프로젝트 이미지" loading="lazy">
-                                </a>
+                        <!-- [포트폴리오 꾸미기] 주차별로 직접 구현한 기능을 카드로 정리 -->
+                        <div class="col-lg-4 col-md-6 col-12 mb-4 pf-reveal">
+                            <div class="pf-project">
+                                <div class="pf-project-icon"><i class="bi-signpost-split"></i></div>
+                                <span class="pf-project-week">WEEK 2–3</span>
+                                <h3>Spring MVC 기초</h3>
+                                <p>URL 매핑과 Model 로 컨트롤러 → 뷰 흐름을 익히고 Thymeleaf 로 데이터를 출력했어요.</p>
+                                <div class="pf-tags"><span>Controller</span><span>Thymeleaf</span></div>
+                                <a class="pf-link" href="/hello" th:href="@{/hello}">실행해 보기 <i class="bi-arrow-right"></i></a>
                             </div>
                         </div>
 
-                        <div class="col-lg-4 col-md-6 col-12">
-                            <div class="projects-thumb">
-                                <div class="projects-info">
-                                    <small class="projects-tag">Thymeleaf</small>
-
-                                    <h3 class="projects-title">5개 속성 출력</h3>
-
-                                    <a class="btn btn-sm btn-outline-primary mt-2" href="/hello2" th:href="@{/hello2}">실행하기</a>
-                                </div>
-
-                                <a href="/images/projects/the-5th-IQYR7N67dhM-unsplash.jpg" th:href="@{/images/projects/the-5th-IQYR7N67dhM-unsplash.jpg}" class="popup-image">
-                                    <img src="/images/projects/the-5th-IQYR7N67dhM-unsplash.jpg" th:src="@{/images/projects/the-5th-IQYR7N67dhM-unsplash.jpg}" class="projects-image img-fluid" alt="포트폴리오 프로젝트 이미지" loading="lazy">
-                                </a>
+                        <div class="col-lg-4 col-md-6 col-12 mb-4 pf-reveal">
+                            <div class="pf-project">
+                                <div class="pf-project-icon"><i class="bi-person-check"></i></div>
+                                <span class="pf-project-week">WEEK 5–6</span>
+                                <h3>회원가입 · 로그인</h3>
+                                <p>Spring Security 로 로그인/로그아웃과 USER·MANAGER·ADMIN 권한별 화면을 구현했어요.</p>
+                                <div class="pf-tags"><span>Security</span><span>BCrypt</span><span>Role</span></div>
+                                <a class="pf-link" href="/signup" th:href="@{/signup}">가입해 보기 <i class="bi-arrow-right"></i></a>
                             </div>
                         </div>
 
-                        <div class="col-lg-4 col-md-6 col-12">
-                            <div class="projects-thumb">
-                                <div class="projects-info">
-                                    <small class="projects-tag">Bootstrap 5</small>
+                        <div class="col-lg-4 col-md-6 col-12 mb-4 pf-reveal">
+                            <div class="pf-project">
+                                <div class="pf-project-icon"><i class="bi-plug"></i></div>
+                                <span class="pf-project-week">WEEK 7</span>
+                                <h3>REST API</h3>
+                                <p>JSON 을 주고받는 API 를 만들고, fetch 로 화면에서 직접 호출하는 회원 관리를 구현했어요.</p>
+                                <div class="pf-tags"><span>@RestController</span><span>fetch</span></div>
+                                <a class="pf-link" href="/api/hello" th:href="@{/api/hello}">API 호출 <i class="bi-arrow-right"></i></a>
+                            </div>
+                        </div>
 
-                                    <h3 class="projects-title">반응형 포트폴리오</h3>
-                                </div>
+                        <div class="col-lg-4 col-md-6 col-12 mb-4 pf-reveal">
+                            <div class="pf-project">
+                                <div class="pf-project-icon"><i class="bi-chat-square-text"></i></div>
+                                <span class="pf-project-week">WEEK 9–10</span>
+                                <h3>모집 게시판</h3>
+                                <p>CRUD, 조회수, 내가 쓴 글, 페이징·검색·댓글까지 갖춘 게시판을 만들었어요.</p>
+                                <div class="pf-tags"><span>JPA</span><span>Paging</span><span>Comment</span></div>
+                                <a class="pf-link" href="/board" th:href="@{/board}">게시판 가기 <i class="bi-arrow-right"></i></a>
+                            </div>
+                        </div>
 
-                                <a href="/images/projects/true-agency-9Bjog5FZ-oc-unsplash.jpg" th:href="@{/images/projects/true-agency-9Bjog5FZ-oc-unsplash.jpg}" class="popup-image">
-                                    <img src="/images/projects/true-agency-9Bjog5FZ-oc-unsplash.jpg" th:src="@{/images/projects/true-agency-9Bjog5FZ-oc-unsplash.jpg}" class="projects-image img-fluid" alt="포트폴리오 프로젝트 이미지" loading="lazy">
-                                </a>
+                        <div class="col-lg-4 col-md-6 col-12 mb-4 pf-reveal">
+                            <div class="pf-project">
+                                <div class="pf-project-icon"><i class="bi-cloud-arrow-up"></i></div>
+                                <span class="pf-project-week">WEEK 11</span>
+                                <h3>파일 업로드</h3>
+                                <p>게시글에 이미지를 첨부하고, 용량 초과 같은 예외 상황을 에러 페이지로 처리했어요.</p>
+                                <div class="pf-tags"><span>Multipart</span><span>Error Page</span></div>
+                                <a class="pf-link" href="/board/write" th:href="@{/board/write}">글쓰기 <i class="bi-arrow-right"></i></a>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-4 col-md-6 col-12 mb-4 pf-reveal">
+                            <div class="pf-project">
+                                <div class="pf-project-icon"><i class="bi-basket"></i></div>
+                                <span class="pf-project-week">WEEK 11</span>
+                                <h3>신청 바구니 · 트랜잭션</h3>
+                                <p>모집글을 바구니에 담아 한 번에 신청하고, @Transactional 로 전부 성공 또는 전부 취소되게 했어요.</p>
+                                <div class="pf-tags"><span>@Transactional</span><span>Session</span></div>
+                                <a class="pf-link" href="/cart" th:href="@{/cart}">바구니 보기 <i class="bi-arrow-right"></i></a>
                             </div>
                         </div>
 
@@ -674,6 +714,38 @@ https://templatemo.com/tm-578-first-portfolio
         <script src="/js/jquery.magnific-popup.min.js" th:src="@{/js/jquery.magnific-popup.min.js}"></script>
         <script src="/js/magnific-popup-options.js" th:src="@{/js/magnific-popup-options.js}"></script>
         <script src="/js/custom.js" th:src="@{/js/custom.js}"></script>
+
+        <!-- [포트폴리오 꾸미기] 타이핑 효과 + 스크롤 등장 애니메이션 -->
+        <script>
+            (function () {
+                var words = ['Spring Boot', 'Spring Security', 'JPA', 'Thymeleaf', 'REST API'];
+                var el = document.getElementById('pfTyping');
+                if (el && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                    var w = 0, i = words[0].length, deleting = true;
+                    setTimeout(function tick() {
+                        var word = words[w];
+                        i += deleting ? -1 : 1;
+                        el.textContent = word.slice(0, i);
+                        var delay = deleting ? 55 : 110;
+                        if (deleting && i === 0) { deleting = false; w = (w + 1) % words.length; delay = 300; }
+                        else if (!deleting && i === words[w].length) { deleting = true; delay = 1800; }
+                        setTimeout(tick, delay);
+                    }, 1800);
+                }
+
+                var items = document.querySelectorAll('.pf-reveal');
+                if (!('IntersectionObserver' in window)) {
+                    items.forEach(function (n) { n.classList.add('is-visible'); });
+                    return;
+                }
+                var io = new IntersectionObserver(function (entries) {
+                    entries.forEach(function (e) {
+                        if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+                    });
+                }, { threshold: 0.15 });
+                items.forEach(function (n, idx) { n.style.transitionDelay = (idx % 3) * 0.1 + 's'; io.observe(n); });
+            })();
+        </script>
 
     </body>
 </html>

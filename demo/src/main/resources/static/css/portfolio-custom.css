@@ -1,0 +1,348 @@
+/* =========================================================
+   [포트폴리오 꾸미기] 템플릿 위에 덮어쓰는 개인 스타일
+   - 히어로(첫 화면) : 미모지 + 그라디언트 + 떠다니는 기술 칩
+   - 기술 스택 마퀴, 프로젝트 카드, 스크롤 등장 애니메이션
+   ========================================================= */
+:root {
+  --pf-grad: linear-gradient(135deg, #3b3f8f 0%, #535da1 40%, #14B789 100%);
+  --pf-accent: #ffd166;
+  --pf-ink: #1d1f3a;
+  --pf-glass: rgba(255, 255, 255, 0.12);
+  --pf-glass-border: rgba(255, 255, 255, 0.25);
+}
+
+html { scroll-behavior: smooth; }
+
+/* ---------- HERO ---------- */
+.pf-hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: var(--pf-grad);
+  overflow: hidden;
+  padding: 140px 0 160px;
+  color: #fff;
+}
+
+/* 은은한 점 패턴 */
+.pf-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255,255,255,.18) 1.2px, transparent 1.2px);
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse at 70% 40%, #000 20%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at 70% 40%, #000 20%, transparent 75%);
+  pointer-events: none;
+}
+
+/* 흐릿한 빛 덩어리 */
+.pf-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: .55;
+  pointer-events: none;
+  animation: pf-drift 14s ease-in-out infinite alternate;
+}
+.pf-blob-1 { width: 420px; height: 420px; background: #14B789; top: -120px; right: -80px; }
+.pf-blob-2 { width: 360px; height: 360px; background: #7b6cf6; bottom: -140px; left: -100px; animation-delay: -6s; }
+
+@keyframes pf-drift {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(40px, 30px) scale(1.1); }
+}
+
+.pf-hero .container { position: relative; z-index: 3; }
+
+.pf-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--pf-glass);
+  border: 1px solid var(--pf-glass-border);
+  backdrop-filter: blur(8px);
+  padding: 8px 18px;
+  border-radius: 100px;
+  font-size: 15px;
+  font-weight: 500;
+  margin-bottom: 24px;
+}
+.pf-eyebrow .pf-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #3dffb0;
+  box-shadow: 0 0 0 0 rgba(61,255,176,.7);
+  animation: pf-pulse 2s infinite;
+}
+@keyframes pf-pulse {
+  0%   { box-shadow: 0 0 0 0 rgba(61,255,176,.7); }
+  70%  { box-shadow: 0 0 0 10px rgba(61,255,176,0); }
+  100% { box-shadow: 0 0 0 0 rgba(61,255,176,0); }
+}
+.pf-wave { display: inline-block; transform-origin: 70% 70%; animation: pf-wave 2.4s ease-in-out infinite; }
+@keyframes pf-wave {
+  0%, 60%, 100% { transform: rotate(0); }
+  10%, 30% { transform: rotate(14deg); }
+  20% { transform: rotate(-8deg); }
+  40% { transform: rotate(-4deg); }
+  50% { transform: rotate(10deg); }
+}
+
+.pf-title {
+  color: #fff;
+  font-size: clamp(36px, 5.2vw, 64px);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.02em;
+  margin-bottom: 22px;
+  word-break: keep-all;
+}
+.pf-highlight {
+  position: relative;
+  white-space: nowrap;
+  color: var(--pf-accent);
+}
+.pf-highlight::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 6px;
+  height: 12px;
+  background: rgba(255, 209, 102, .25);
+  border-radius: 6px;
+  z-index: -1;
+}
+
+.pf-typing-line {
+  font-size: clamp(17px, 1.8vw, 21px);
+  color: rgba(255,255,255,.88);
+  margin-bottom: 36px;
+  min-height: 1.6em;
+}
+.pf-typing {
+  color: #fff;
+  font-weight: 700;
+  border-right: 3px solid var(--pf-accent);
+  padding-right: 4px;
+  animation: pf-caret .8s step-end infinite;
+}
+@keyframes pf-caret { 50% { border-color: transparent; } }
+
+.pf-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 48px; }
+.pf-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 14px 28px;
+  border-radius: 100px;
+  font-weight: 700;
+  font-size: 16px;
+  transition: transform .25s, box-shadow .25s, background .25s, color .25s;
+}
+.pf-btn-primary { background: #fff; color: var(--primary-color); box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.pf-btn-primary:hover { color: var(--primary-color); transform: translateY(-3px); box-shadow: 0 16px 40px rgba(0,0,0,.25); }
+.pf-btn-ghost { border: 2px solid rgba(255,255,255,.6); color: #fff; }
+.pf-btn-ghost:hover { background: #fff; color: var(--secondary-color); transform: translateY(-3px); }
+
+.pf-stats { display: flex; gap: 0; flex-wrap: wrap; }
+.pf-stat { padding: 0 28px; border-left: 1px solid rgba(255,255,255,.3); }
+.pf-stat:first-child { padding-left: 0; border-left: 0; }
+.pf-stat strong { display: block; font-size: 34px; line-height: 1.1; color: #fff; }
+.pf-stat span { font-size: 14px; color: rgba(255,255,255,.75); }
+
+/* 미모지 영역 */
+.pf-visual {
+  position: relative;
+  width: min(440px, 88vw);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
+}
+.pf-ring {
+  position: absolute; inset: -18px;
+  border-radius: 50%;
+  border: 2px dashed rgba(255,255,255,.45);
+  animation: pf-spin 30s linear infinite;
+}
+@keyframes pf-spin { to { transform: rotate(360deg); } }
+.pf-avatar {
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #ffffff 0%, #eef0ff 60%, #dfe3ff 100%);
+  box-shadow: 0 30px 80px rgba(20, 20, 60, .35), inset 0 -10px 30px rgba(83,93,161,.15);
+  overflow: hidden;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.pf-avatar img {
+  width: 100%;
+  height: auto;
+  animation: pf-float 6s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+@keyframes pf-float {
+  0%, 100% { transform: translateY(6px); }
+  50%      { transform: translateY(-6px); }
+}
+
+.pf-chip {
+  position: absolute;
+  display: inline-flex; align-items: center; gap: 8px;
+  background: #fff;
+  color: var(--pf-ink);
+  font-weight: 700;
+  font-size: 14px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.18);
+  white-space: nowrap;
+  animation: pf-bob 5s ease-in-out infinite;
+  z-index: 4;
+}
+.pf-chip i { font-size: 18px; }
+.pf-chip-1 { top: 6%;  left: -12%; animation-delay: 0s; }
+.pf-chip-1 i { color: #e76f00; }
+.pf-chip-2 { top: 18%; right: -14%; animation-delay: -1.2s; }
+.pf-chip-2 i { color: #6db33f; }
+.pf-chip-3 { bottom: 22%; left: -16%; animation-delay: -2.4s; }
+.pf-chip-3 i { color: #e05260; }
+.pf-chip-4 { bottom: 6%; right: -6%; animation-delay: -3.6s; }
+.pf-chip-4 i { color: #00758f; }
+@keyframes pf-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-12px); }
+}
+
+/* 말풍선 */
+.pf-bubble {
+  position: absolute;
+  top: -6%; right: 4%;
+  background: var(--pf-accent);
+  color: var(--pf-ink);
+  font-weight: 700;
+  font-size: 15px;
+  padding: 10px 16px;
+  border-radius: 18px 18px 18px 4px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.15);
+  z-index: 5;
+  animation: pf-pop 1s .6s both cubic-bezier(.2,1.6,.4,1);
+}
+@keyframes pf-pop { from { transform: scale(0); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* 스크롤 안내 */
+.pf-scroll {
+  position: absolute; left: 50%; bottom: 96px; z-index: 4;
+  transform: translateX(-50%);
+  width: 28px; height: 46px;
+  border: 2px solid rgba(255,255,255,.7);
+  border-radius: 20px;
+}
+.pf-scroll::after {
+  content: ""; position: absolute; left: 50%; top: 8px;
+  width: 4px; height: 8px; margin-left: -2px;
+  background: #fff; border-radius: 2px;
+  animation: pf-scroll 1.6s infinite;
+}
+@keyframes pf-scroll { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(16px); } }
+
+.pf-hero-wave {
+  position: absolute; left: 0; right: 0; bottom: -1px;
+  width: 100%; height: 90px;
+  z-index: 2;
+}
+
+/* 첫 화면 등장 애니메이션 */
+.pf-in { opacity: 0; transform: translateY(24px); animation: pf-in .8s forwards cubic-bezier(.2,.8,.2,1); }
+.pf-in-1 { animation-delay: .1s; }
+.pf-in-2 { animation-delay: .25s; }
+.pf-in-3 { animation-delay: .4s; }
+.pf-in-4 { animation-delay: .55s; }
+.pf-in-5 { animation-delay: .3s; }
+@keyframes pf-in { to { opacity: 1; transform: none; } }
+
+/* 반응형 */
+@media (max-width: 991px) {
+  .pf-hero { padding: 130px 0 150px; text-align: center; }
+  .pf-actions, .pf-stats { justify-content: center; }
+  .pf-visual { width: min(320px, 70vw); margin-top: 64px; }
+  .pf-chip { font-size: 12px; padding: 8px 12px; }
+  .pf-chip-1 { left: -8%; } .pf-chip-2 { right: -10%; }
+  .pf-chip-3 { left: -10%; } .pf-chip-4 { right: -4%; }
+  .pf-scroll { display: none; }
+}
+@media (max-width: 575px) {
+  .pf-stat { padding: 0 16px; }
+  .pf-stat strong { font-size: 26px; }
+  .pf-highlight { white-space: normal; }
+}
+
+/* ---------- 기술 스택 마퀴 ---------- */
+.pf-stack { padding: 70px 0; background: #fff; overflow: hidden; }
+.pf-stack-title { text-align: center; font-size: 15px; letter-spacing: .2em; color: var(--p-color); font-weight: 700; margin-bottom: 30px; }
+.pf-marquee { display: flex; width: max-content; gap: 18px; animation: pf-marquee 32s linear infinite; }
+.pf-stack:hover .pf-marquee { animation-play-state: paused; }
+@keyframes pf-marquee { to { transform: translateX(-50%); } }
+.pf-tech {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 24px;
+  border-radius: 100px;
+  background: var(--section-bg-color);
+  border: 1px solid var(--border-color);
+  font-weight: 700; color: var(--pf-ink);
+  white-space: nowrap;
+}
+.pf-tech i { font-size: 20px; color: var(--primary-color); }
+
+/* ---------- 미모지 아바타 (작은 원) ---------- */
+.avatar-image.pf-memoji { background: #fff; object-fit: contain; }
+
+/* ---------- 프로젝트 카드 ---------- */
+.pf-project {
+  height: 100%;
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: 24px;
+  padding: 32px 28px;
+  position: relative;
+  overflow: hidden;
+  transition: transform .3s, box-shadow .3s, border-color .3s;
+}
+.pf-project::before {
+  content: ""; position: absolute; left: 0; top: 0; right: 0; height: 5px;
+  background: var(--pf-grad);
+  transform: scaleX(0); transform-origin: left; transition: transform .4s;
+}
+.pf-project:hover { transform: translateY(-8px); box-shadow: 0 24px 50px rgba(83,93,161,.18); border-color: transparent; }
+.pf-project:hover::before { transform: scaleX(1); }
+.pf-project-icon {
+  width: 56px; height: 56px; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--pf-grad); color: #fff; font-size: 26px;
+  margin-bottom: 20px;
+}
+.pf-project-week { font-size: 13px; font-weight: 700; color: var(--secondary-color); letter-spacing: .05em; }
+.pf-project h3 { font-size: 22px; margin: 6px 0 12px; }
+.pf-project p { font-size: 15.5px; margin-bottom: 18px; }
+.pf-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+.pf-tags span { font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 100px; background: #eef0fb; color: var(--primary-color); }
+.pf-link { font-weight: 700; font-size: 15px; color: var(--primary-color); }
+.pf-link i { transition: transform .25s; display: inline-block; }
+.pf-link:hover i { transform: translateX(4px); }
+
+/* ---------- 스크롤 등장 ---------- */
+.pf-reveal { opacity: 0; transform: translateY(40px); transition: opacity .8s cubic-bezier(.2,.8,.2,1), transform .8s cubic-bezier(.2,.8,.2,1); }
+.pf-reveal.is-visible { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .pf-in, .pf-reveal { opacity: 1; transform: none; }
+}
+
+/* ---------- 히어로 위 네비게이션 : 로고를 흰색으로 (스크롤 후 sticky 상태는 템플릿 그대로) ---------- */
+@media (min-width: 992px) {
+  .navbar-brand, .navbar-brand:hover { color: #fff; }
+  .is-sticky .navbar-brand, .is-sticky .navbar-brand:hover { color: var(--dark-color); }
+}
+
+/* 칩이 화면 밖으로 잘리지 않게 */
+.pf-visual { max-width: calc(100% - 40px); }
+@media (max-width: 1399px) {
+  .pf-chip-2 { right: -6%; }
+  .pf-chip-4 { right: -2%; }
+}
