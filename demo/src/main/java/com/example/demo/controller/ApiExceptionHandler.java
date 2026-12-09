@@ -1,6 +1,7 @@
 package com.example.demo.controller;
 
 import java.util.Map;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -21,5 +22,10 @@ public class ApiExceptionHandler {
     public ResponseEntity<Map<String, String>> handleBadJson(HttpMessageNotReadableException e) {
         // trace(서버 내부 정보) 대신 짧은 메시지만 → 실서비스에서 내부 구조 노출 방지
         return ResponseEntity.badRequest().body(Map.of("error", "요청 JSON 형식이 올바르지 않습니다.")); // 400
+    }
+
+    @ExceptionHandler(IllegalStateException.class) // [13주차] 단계 1 : 정원 마감 · 이미 신청 → 409 Conflict
+    public ResponseEntity<Map<String, String>> conflict(IllegalStateException e) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("error", e.getMessage()));
     }
 }
