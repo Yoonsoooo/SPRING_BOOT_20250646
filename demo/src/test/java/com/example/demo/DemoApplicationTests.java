@@ -64,7 +64,10 @@ class DemoApplicationTests {
 				.getContentAsString(StandardCharsets.UTF_8);
 
 		assertTrue(index.lines().count() >= 500, "TemplateMo 원본 전체 구조를 유지해야 합니다.");
-		assertTrue(index.contains("class=\"clients section-padding\""));
+		// 포트폴리오 디자인 변경 : TemplateMo 기본 로고(clients) 영역은 빼고, 소개·서비스·프로젝트 섹션은 유지
+		assertTrue(index.contains("class=\"about section-padding\""));
+		assertTrue(index.contains("class=\"services section-padding\""));
+		assertTrue(index.contains("class=\"projects section-padding\""));
 		assertTrue(index.contains("id=\"section_1\""));
 		assertTrue(index.contains("id=\"section_5\""));
 		assertTrue(index.contains("th:href=\"@{/hello}\""));
