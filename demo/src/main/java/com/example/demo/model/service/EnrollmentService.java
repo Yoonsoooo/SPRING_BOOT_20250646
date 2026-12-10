@@ -3,6 +3,8 @@ package com.example.demo.model.service;
 import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.List;
+import java.util.Set;
+import java.util.TreeSet;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import com.example.demo.model.domain.Enrollment;
@@ -45,7 +47,10 @@ public class EnrollmentService {
         }
         Member member = memberRepository.findByUsername(username)
                 .orElseThrow(() -> new IllegalStateException("회원이 존재하지 않습니다."));
-        for (Long postId : postIds) {
+        // [13주차 연습문제 1] 잠그는 순서 : 번호 순으로 정렬(TreeSet)해서 모두 같은 순서로 잠근다
+        // F,G 와 G,F 가 섞여 오면 서로의 잠금을 기다리는 교착 상태(Deadlock → 500)가 생긴다
+        Set<Long> orderedIds = new TreeSet<>(postIds); // 작은 번호부터, 중복 번호는 하나로
+        for (Long postId : orderedIds) {
             Post post = postRepository.findByIdForUpdate(postId) // [13주차] 단계 3 : 잠그고 읽는다 (다른 신청은 줄 서서 기다린다)
                     .orElseThrow(() -> new IllegalStateException("삭제된 모집글이 바구니에 있습니다."));
             if (!post.isRecruit()) { // [13주차] 단계 1 : API 는 화면(담기 버튼)을 거치지 않는다 → 서버에서 다시 검사
@@ -80,7 +85,7 @@ public class EnrollmentService {
             }
 
         }
-        return postIds.size();
+        return orderedIds.size();
     }
 
     // [11주차 연습문제 1] 신청 취소 : 신청 내역 삭제 + 신청 인원 - 1 (한 트랜잭션)
